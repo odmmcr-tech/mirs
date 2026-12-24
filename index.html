@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Miriam</title>
+<meta name="claude:search" content="Regalo de Navidad en forma de web para Miriam: un regalo que se abre, nieve, una historia de pareja con fotos, viajes, juegos, un contador del tiempo juntos y una carta final. Tonos vino, cereza y rosa, polaroids y letra con personalidad.">
+<meta name="robots" content="noindex,nofollow,noimageindex">
+<meta name="theme-color" content="#3a0a1f">
+<style>
+@font-face{font-family:Yes;src:url(fuentes/yeseva.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mano;src:url(fuentes/mano.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Outfit;src:url(fuentes/outfit.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--noche:#3a0a1f;--malva:#fff1f3;--niebla:#fbdfe4;--rubor:#f7cdd6;--vino:#a8143f;--vela:#eccb8b;--tinta:#3a0d20;--papel:#fffbfb;
+--estrellas:radial-gradient(1.5px 1.5px at 12% 18%,#fffc,#fff0),radial-gradient(1px 1px at 28% 62%,#fff9,#fff0),radial-gradient(2px 2px at 44% 28%,#fffb,#fff0),radial-gradient(1px 1px at 61% 74%,#fffa,#fff0),radial-gradient(1.5px 1.5px at 76% 14%,#fffc,#fff0),radial-gradient(1px 1px at 88% 48%,#fff9,#fff0),radial-gradient(1.5px 1.5px at 7% 86%,#fff9,#fff0),radial-gradient(1px 1px at 94% 90%,#fffa,#fff0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--noche);color:var(--tinta);font:17px/1.65 Outfit,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E")}
+h1,h2,h3,.gordo{font-family:Yes,Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(42px,7.4vw,84px)}h3{font-size:clamp(28px,3.6vw,42px)}
+p{margin:0;max-width:34em;text-wrap:pretty}
+img{display:block;width:100%;height:auto;filter:saturate(.82) contrast(.96) brightness(1.03)}
+section{padding:clamp(84px,12vw,160px) max(22px,calc(50vw - 540px))}
+button{font:600 17px/1.2 Outfit,system-ui,sans-serif;min-height:52px;padding:14px 28px;border:0;border-radius:99px;background:var(--vino);color:#fff;cursor:pointer;touch-action:manipulation;transition:transform .15s}
+button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid #d98a00;outline-offset:3px}
+figure{margin:0}.cerrado{overflow:hidden}
+@keyframes sale{from{transform:translateY(50px) scale(.96);opacity:0}}
+
+/* Copias en papel con cinta */
+.foto,.album figure,#easy .caras img{background:var(--papel);box-shadow:0 1px 2px #3a0a1f33,0 18px 40px -12px #3a0a1f59}
+.foto,.album figure{position:relative;padding:12px 12px 46px}
+.foto::before,.album figure::before{content:"";position:absolute;z-index:1;top:-15px;left:50%;width:104px;height:30px;margin-left:-52px;transform:rotate(-3deg);background:#eccb8bb8;clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0)}
+.foto{transform:rotate(-1.6deg)}.rev .foto{transform:rotate(1.4deg)}.rev .foto::before{transform:rotate(4deg);background:#eccb8bb8}
+
+/* Portada cerrada */
+#tapa{position:fixed;inset:0;z-index:20;background:var(--estrellas),radial-gradient(circle at 50% 58%,#b3264f 0,#6d1235 38%,var(--noche) 72%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(24px,5vh,48px);text-align:center;padding:20px;transition:opacity .8s}
+#tapa h1{font-size:clamp(50px,11vw,112px)}
+#tapa svg{width:min(56vw,36vh,320px);overflow:visible;filter:drop-shadow(0 24px 30px #1f041066)}
+#tapa button{background:var(--papel);color:var(--tinta);padding:16px 34px}
+#lid{transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+#caja{animation:meneo 3.4s 1.2s infinite;transform-origin:50% 100%}
+@keyframes meneo{0%,82%,100%{transform:none}86%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}94%{transform:rotate(-2deg)}}
+.abre #lid{transform:translate(90px,-230px) rotate(38deg)}.abre #caja{animation:none}
+.abre button{visibility:hidden}.fuera{opacity:0;pointer-events:none}
+
+/* Portada abierta */
+#portada{position:relative;min-height:100svh;padding:0;color:#fff;background:var(--estrellas),linear-gradient(160deg,var(--noche),#86183f);overflow:hidden}
+#portada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;filter:saturate(.6) contrast(.95) brightness(.95)}
+#portada div{position:relative;padding:max(44px,8svh) 20px 90px;text-align:center;background:linear-gradient(#3a0a1fe6 45%,#3a0a1f00)}
+#portada h2{font-size:clamp(44px,12.4vw,72px)}
+#portada .fn{font:400 32px/1.2 Mano,cursive;margin:14px auto 0}
+#portada .pie{position:absolute;left:0;right:0;bottom:0;max-width:none;padding:60px 22px 72px;font-size:15px;line-height:1.4;background:linear-gradient(#3a0a1f00,#3a0a1fe6)}
+#nieve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(min-aspect-ratio:1/1){
+#portada img{inset:9svh 6vw auto auto;width:auto;height:76svh;max-width:46vw;aspect-ratio:749/982;border:12px solid var(--papel);border-bottom-width:52px;transform:rotate(2deg);box-shadow:0 30px 60px -10px #1f0410aa}
+#portada div{background:none;width:calc(94vw - min(46vw,58svh));min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:left;padding:40px 5vw 60px max(6vw,22px)}
+#portada h2{font-size:clamp(50px,6.6vw,118px)}#portada .fn{margin-left:0;font-size:42px}
+#portada .pie{background:none;left:max(6vw,22px);right:auto;padding:0 0 76px}}
+
+/* Historia */
+#historia{background:linear-gradient(var(--malva),var(--niebla))}
+#historia .txt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:40px 48px;margin:56px 0 110px}
+#historia .txt h3{font-size:30px}#historia .txt p{margin-top:12px}
+.duo{display:grid;gap:44px;align-items:center}
+@media(min-width:800px){.duo{grid-template-columns:5fr 6fr;gap:9%}.duo.rev{grid-template-columns:6fr 5fr}.duo.rev>:first-child{order:2}}
+.duo .t p{margin-top:14px;font-size:19px}
+#dia{background:var(--estrellas),linear-gradient(var(--noche),#8d1b43);color:#fff;text-align:center}
+#dia .gordo{font-size:clamp(52px,12vw,168px);line-height:1}#dia p:last-child{margin:30px auto 0;font-size:19px}
+#calafell{background:var(--rubor)}
+
+/* Viajes */
+#viajes,#viajes2{background:var(--niebla)}#viajes2{padding-bottom:40px}
+.album{columns:2;column-gap:8%;margin-top:72px;padding-top:18px}
+.album figure{display:inline-block;width:100%;break-inside:avoid;margin:18px 0 58px;padding:12px 12px 26px}
+.album figure:nth-child(odd){transform:rotate(-1.5deg)}.album figure:nth-child(even){transform:rotate(1.3deg)}
+.album figure:nth-child(even)::before{background:#eccb8bc4;transform:rotate(3deg)}
+figcaption{padding:18px 8px 0}figcaption h3{font-size:clamp(26px,3vw,34px)}figcaption p{margin-top:6px}
+@media(max-width:700px){.album{columns:1}}
+#camping{background:var(--rubor);text-align:center}#camping>p{margin:16px auto 0}
+#pista{position:relative;height:230px;max-width:640px;margin:28px auto 0}
+#pista button{position:absolute;top:80px;width:140px;padding-inline:8px}
+#hotel{left:calc(25% - 70px)}#tienda{left:calc(75% - 70px);background:var(--papel);color:var(--tinta);transition:left .18s,top .18s}
+#camping #fallo{min-height:2em;font:400 30px/1.2 Mano,cursive;color:var(--vino)}
+#londres{position:relative;padding:0;background:var(--noche);color:#fff}
+#londres img{height:min(100svh,83vw);min-height:460px;object-fit:cover;object-position:22% 100%}
+#londres div{position:absolute;top:0;left:0;right:0;padding:clamp(32px,5vw,64px) max(22px,6vw) 100px;background:linear-gradient(#3a0a1fe6 35%,#3a0a1f00)}
+#londres p{margin-top:12px;font-size:19px}
+#easy{background:var(--estrellas),linear-gradient(200deg,#741539,var(--noche));color:#fff}
+#easy .caras{display:grid;grid-template-columns:900fr 509fr;gap:16px}
+#easy .caras img{padding:9px 9px 34px;transform:rotate(-2deg)}#easy .caras img+img{transform:rotate(2.5deg) translateY(14px)}
+#easy svg{width:160px;display:block;margin:20px 0 4px}
+
+/* Familia */
+#familia{background:linear-gradient(var(--rubor),var(--malva))}#familia h2{margin-bottom:76px}#familia .duo+.duo{margin-top:110px}
+#stewie{font:400 clamp(30px,3.8vw,42px)/1.1 Yes,serif!important;color:var(--vino)}
+
+/* Juegos */
+#gorditos{background:var(--malva)}#gorditos h2{margin-bottom:56px}
+#gorditos .juegos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:76px 9%}
+#ops{display:grid;gap:12px;margin:26px 0 18px}#ops button{text-align:left;border-radius:14px;background:var(--papel);color:var(--tinta);font-weight:500}
+#ops button.si{background:var(--vino);color:#fff}#ops button.no{opacity:.55}#ops button:disabled{cursor:default}
+#resp,#voz{min-height:3.4em;font-weight:600}
+#tubo{height:34px;border-radius:99px;background:var(--papel);margin:28px 0 16px;padding:6px}
+#nivel{height:100%;width:0;background:linear-gradient(90deg,#f0a3b5,var(--vino));border-radius:99px;transition:width .25s}
+.boom{animation:boom .5s}@keyframes boom{20%{transform:translate(-10px,5px) rotate(-1deg)}40%{transform:translate(9px,-6px) rotate(1deg)}60%{transform:translate(-7px,-3px)}80%{transform:translate(6px,3px)}}
+
+/* Contador */
+#tiempo{background:var(--estrellas),linear-gradient(#741539,var(--noche));color:#fff}
+#cuenta{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 16px;margin-top:56px}
+#cuenta b{display:block;font:400 clamp(56px,13vw,156px)/1 Yes,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.04em}
+#cuenta span{font-size:clamp(15px,2vw,20px);color:#ffd3dc}
+
+/* Música */
+#musica{overflow:hidden;background:linear-gradient(120deg,#8a1840,#c9486b);color:#fff}#musica[hidden]{display:none}
+#musica .duo{margin-top:64px}
+#disco{aspect-ratio:1;max-width:430px;width:100%;margin:auto;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#22060f 0 2px,#38101f 3px 5px);box-shadow:0 30px 60px -14px #1f0410aa;animation:gira 9s linear infinite}
+#disco img{width:40%;aspect-ratio:1;object-fit:cover;object-position:50% 45%;border-radius:50%;border:5px solid var(--papel)}
+@keyframes gira{to{transform:rotate(1turn)}}
+#temas{list-style:none;margin:0;padding:0}#temas a{display:block;padding:11px 0;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff40}
+#temas b{display:block;font:400 23px/1.2 Yes,serif}#temas span{font-size:16px;color:#ffe3e8}
+#temas:not(:empty)+#lista{margin-top:40px}#musica iframe{display:block;width:100%;border:0;border-radius:14px}
+#lista .oir{display:inline-block;background:var(--papel);color:var(--tinta);text-decoration:none;font-weight:600;border-radius:99px;padding:16px 32px}
+
+/* Casas y carta */
+#casa{background:linear-gradient(var(--niebla),var(--rubor))}#casa .duo+.duo{margin-top:110px}
+#carta{background:var(--rubor);padding-top:20px;text-align:center}
+#sobre{display:block;margin:0 auto;padding:0;background:none;color:var(--vino);width:min(100%,420px);border-radius:8px;font:400 34px/1.2 Mano,cursive}
+#sobre svg{width:100%;display:block;margin-bottom:22px;filter:drop-shadow(0 20px 24px #3a0a1f40)}
+#hoja{background:repeating-linear-gradient(#0000 0 35px,#3a0a1f0f 35px 36px) 0 14px,var(--papel);text-align:left;padding:clamp(32px,7vw,84px);max-width:720px;margin:0 auto;font-size:19px;line-height:36px;box-shadow:0 24px 60px -18px #3a0a1f66;animation:sale .7s}
+#hoja p+p{margin-top:36px}#hoja .gordo{font:400 42px/36px Mano,cursive;letter-spacing:0;color:var(--vino)}
+#hoja .te{font:400 clamp(29px,4.2vw,40px)/1.18 Yes,serif;color:var(--vino)}
+#premio:focus,#hoja:focus{outline:0}
+
+/* Último regalo */
+#sorpresa{background:var(--estrellas),radial-gradient(circle at 50% 45%,#b3264f,#6d1235 50%,var(--noche));color:#fff;text-align:center}
+#sorpresa>div>p{margin:18px auto 0;font-size:19px}
+#regalito{background:none;border-radius:20px;padding:20px;margin-top:30px}
+#regalito svg{width:200px;display:block;margin:0 auto 30px;overflow:visible;filter:drop-shadow(0 20px 24px #1f041066)}
+#regalito span{display:inline-block;background:var(--papel);color:var(--tinta);border-radius:99px;padding:17px 32px}
+#regalito .tapa{transition:transform .8s cubic-bezier(.2,.9,.3,1)}#regalito.ya .tapa{transform:translate(80px,-150px) rotate(38deg)}#regalito.ya span{visibility:hidden}
+#billete{background:var(--papel);color:var(--tinta);max-width:900px;margin:52px auto 0;text-align:left;display:grid;box-shadow:0 30px 60px -14px #1f0410aa;animation:sale .8s}
+#billete img{height:100%;min-height:260px;max-height:620px;object-fit:cover;object-position:50% 70%;padding:12px}
+#billete>div{padding:clamp(28px,5vw,48px);border-top:2px dashed #e0a3b2}
+@media(min-width:760px){#billete{grid-template-columns:5fr 6fr}#billete>div{border-top:0;border-left:2px dashed #e0a3b2;display:flex;flex-direction:column;justify-content:center}}
+#billete dl{margin:24px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;line-height:1.4}#billete dt{color:#7d4a5b}#billete dd{margin:0;font-weight:600}
+#sorpresa[hidden],#premio[hidden]{display:none}
+#sorpresa #fin{margin-top:60px;font:400 32px/1.3 Mano,cursive}
+#besos{position:fixed;right:14px;bottom:14px;z-index:9;background:var(--papel);color:var(--vino);border-radius:99px;padding:8px 16px 8px 12px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 20px -4px #3a0a1f66}#besos[hidden]{display:none}
+#son{position:fixed;left:14px;bottom:14px;z-index:9;min-height:44px;padding:8px 18px;font-size:15px;background:var(--papel);color:var(--vino);box-shadow:0 6px 20px -4px #3a0a1f66}#son[hidden]{display:none}
+#besos svg{width:20px}.pum svg{animation:pum .6s}@keyframes pum{40%{transform:scale(1.8) rotate(-12deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body class="cerrado">
+
+<div id="tapa">
+  <h1>Para Miriam</h1>
+  <svg viewBox="0 0 300 290" aria-hidden="true"><g id="caja">
+    <rect x="30" y="120" width="240" height="165" rx="10" fill="#c21f4b"/><rect x="30" y="120" width="240" height="22" fill="#98153a"/>
+    <rect x="128" y="120" width="44" height="165" fill="#ffd5dd"/>
+    <g id="lid"><rect x="14" y="78" width="272" height="52" rx="10" fill="#d93560"/><rect x="128" y="78" width="44" height="52" fill="#ffe6eb"/>
+    <path d="M150 78C120 10 40 0 46 44c4 32 66 36 104 34ZM150 78C180 10 260 0 254 44c-4 32-66 36-104 34Z" fill="#ffd5dd"/>
+    <path d="M150 78C130 44 84 26 80 44c-2 16 36 30 70 34ZM150 78c20-34 66-52 70-34 2 16-36 30-70 34Z" fill="#f0a3b5"/>
+    <rect x="134" y="58" width="32" height="28" rx="9" fill="#ffe6eb"/></g>
+  </g></svg>
+  <button id="abrir">Abre tu regalo</button>
+</div>
+
+<main id="todo" inert>
+<section id="portada">
+  <img src="fotos/nieve.jpg" data-beso alt="Un beso con la nieve cayendo encima" width="749" height="982">
+  <div><h2>Miriam, contigo soy libre</h2><p class="fn">Feliz Navidad</p></div>
+  <p class="pie">Rasos de Peguera. Nieve real, beso también.</p>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+</section>
+
+<section id="historia">
+  <h2>Nuestra historia</h2>
+  <div class="txt">
+    <div><h3>Marzo de 2020</h3><p>Nos conocimos. Me encantaste en cuanto te vi. Y a los pocos días, el mundo se paró.</p></div>
+    <div><h3>La pandemia</h3><p>Nos dio tiempo para sanar historias anteriores.</p></div>
+    <div><h3>Junio</h3><p>Nos dimos la oportunidad de conocernos. Y conocerte poco a poco me encantó todavía más.</p></div>
+  </div>
+  <div class="duo">
+    <div class="foto"><img src="fotos/cumple.jpg" data-beso loading="lazy" width="828" height="1472" alt="Beso en blanco y negro el día del cumpleaños de Oscar"></div>
+    <div class="t"><h3>17 de julio de 2020</h3><p>Mi primer cumpleaños contigo.</p><p>El regalo eras tú.</p></div>
+  </div>
+</section>
+<section id="dia"><p class="gordo" style="max-width:none;margin:0">6 de septiembre de 2020</p><p>Empezamos a salir. La mejor decisión de un año rarísimo.</p></section>
+<section id="calafell">
+  <div class="duo rev">
+    <div class="foto"><img src="fotos/calafell.jpg" data-beso loading="lazy" width="1472" height="828" alt="Beso en blanco y negro con la luz entrando por la persiana"></div>
+    <div class="t"><h3>Calafell</h3><p>Cuando ya casi vivíamos juntos.</p><p>Y cualquier mañana ya era hogar.</p></div>
+  </div>
+</section>
+
+<section id="viajes">
+  <h2>Nuestros viajes</h2>
+  <div class="album" id="a1"></div>
+</section>
+<section id="camping">
+  <h2>¿Camping u hotel?</h2>
+  <p>Piénsatelo bien. Esta vez va en serio.</p>
+  <div id="pista"><button id="hotel">Hotel</button><button id="tienda">Camping</button></div>
+  <p id="fallo" role="status"></p>
+</section>
+<section id="londres">
+  <img src="fotos/londres.jpg" data-beso loading="lazy" width="1700" height="1413" alt="Beso delante del Tower Bridge">
+  <div><h2>Londres</h2><p>La primera vez. Dicen que detrás había un puente.</p></div>
+</section>
+<section id="viajes2"><div class="album" id="a2" style="margin:0"></div></section>
+<section id="easy"><div class="duo rev">
+  <div class="caras"><img src="fotos/easy-ella.jpg" loading="lazy" width="900" height="900" style="height:100%;object-fit:cover" alt="Miriam con sonrisilla"><img src="fotos/easy-el.jpg" loading="lazy" width="509" height="900" alt="Oscar sonriendo"></div>
+  <div class="t"><h2>Easy Hotel</h2>
+  <svg viewBox="0 0 190 34" role="img" aria-label="Cinco estrellas"><defs><path id="s" d="m17 1 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1Z" fill="#eccb8b"/></defs><use href="#s"/><use href="#s" x="38"/><use href="#s" x="76"/><use href="#s" x="114"/><use href="#s" x="152"/></svg>
+  <p>«Habitación sencilla. Compañía inmejorable. Volveríamos mil veces.»</p><p>Destino exótico: L’Hospitalet de Llobregat.</p></div>
+</div></section>
+
+<section id="familia">
+  <h2>La familia</h2>
+  <div class="duo"><div class="foto"><img src="fotos/duby.jpg" loading="lazy" width="1125" height="1500" alt="La Duby sonriendo entre Oscar y Miriam"></div>
+  <div class="t"><h3>La Duby, en Girona</h3><p>Ella, protagonista. Nosotros, de atrezo.</p></div></div>
+  <div class="duo rev"><div class="foto"><img src="fotos/stewie.jpg" loading="lazy" width="1125" height="1500" alt="Oscar mirando a Stewie, de cachorro, dormido"></div>
+  <div class="t"><h3>Y entonces llegó Stewie</h3><p>10 de septiembre de 2021. Un año y cuatro días después de empezar.</p><p>Patas cortas. Mando absoluto.</p><p>Tiempo que lleva mandando en casa:</p><p id="stewie"></p></div></div>
+  <div class="duo"><div class="foto"><img src="fotos/perros.jpg" loading="lazy" width="682" height="790" alt="La Duby y Stewie mirando hacia arriba"></div>
+  <div class="t"><h3>Duby y Stewie</h3><p>Dicen que hoy no han comido.</p><p>Mienten.</p></div></div>
+</section>
+
+<section id="gorditos">
+  <div class="juegos">
+    <div><h3 id="preg"></h3><div id="ops"></div><p id="resp" role="status"></p><button id="sig" hidden>Siguiente</button></div>
+    <div><h3>Medidor de voz de bebé</h3><p style="margin-top:12px">Pon la voz y pulsa. Cuanto más bebé, más pulsas.</p>
+    <div id="tubo"><div id="nivel"></div></div><p id="voz" role="status">Tímpano de Oscar: intacto.</p><button id="bebe">Poner voz de bebé</button></div>
+  </div>
+</section>
+
+<section id="tiempo"><h2>Llevamos juntos</h2><div id="cuenta"></div></section>
+
+<section id="musica" hidden><h2>Nuestra playlist</h2><p style="margin-top:14px;font-size:19px">«Mirs y Osc», de principio a fin.</p><div class="duo"><div id="disco" aria-hidden="true"><img src="fotos/barcelona.jpg" alt=""></div><div><ul id="temas"></ul><div id="lista"></div></div></div></section>
+<section id="casa">
+  <div class="duo rev"><div class="foto"><img src="fotos/barcelona.jpg" data-beso loading="lazy" width="1125" height="1500" alt="Beso a contraluz bajo un árbol"></div>
+  <div class="t"><h2>Barcelona</h2><p>Cuando nos mudamos.</p></div></div>
+  <div class="duo"><div class="foto"><img src="fotos/cornella.jpg" loading="lazy" width="1125" height="1500" alt="Miriam poniendo morritos y Oscar con cara de enfado"></div>
+  <div class="t"><h2>Cornellà</h2><p>Cuando nos fuimos a vivir allí.</p><p>Ella, posando. Él, leyendo el contrato.</p><p>Da igual la ciudad. Mi casa eres tú.</p></div></div>
+</section>
+<section id="carta">
+  <button id="sobre"><svg viewBox="0 0 460 290" aria-hidden="true"><rect width="460" height="290" rx="12" fill="#fff"/><path d="M0 280 180 130h100l180 150q0 10-12 10H12q-12 0-12-10Z" fill="#ffeef1"/><path d="M0 10Q0 0 12 0h436q12 0 12 10L230 185Z" fill="#ffd5dd"/><path d="M230 212c-46-30-52-52-40-66 12-12 32-8 40 8 8-16 28-20 40-8 12 14 6 36-40 66Z" fill="#c21f4b"/></svg>Abrir la carta</button>
+  <div id="hoja" hidden tabindex="-1">
+    <p class="gordo">Miriam:</p>
+    <p>No se me olvida nada de lo que hemos vivido. Todo.</p>
+    <p>Contigo me siento libre. Puedo hablar de cómo me siento sin tapujos.</p>
+    <p>Me gusta que seas buena persona. Me gusta que siempre intentes mejorar aquello en lo que fallas. Me gusta lo divertida que eres. Me gusta cuando me dices que estoy guapo, y cuando pones voz de bebé, aunque a veces me reviente el tímpano.</p>
+    <p class="te">Te amo y quiero pasar toda la vida contigo.</p>
+    <p>Quiero que mejoremos juntos cada día todo aquello que haya que pulir, y que construyamos la vida que queremos para los dos.</p>
+    <p>Feliz Navidad.</p>
+    <p class="gordo">Oscar</p>
+  </div>
+</section>
+
+<section id="sorpresa" hidden>
+  <div id="antes"><h2>Espera, falta una cosa</h2>
+  <button id="regalito"><svg viewBox="0 0 300 290" aria-hidden="true">
+    <rect x="30" y="120" width="240" height="165" rx="10" fill="#ffd5dd"/><rect x="30" y="120" width="240" height="22" fill="#f0a3b5"/><rect x="128" y="120" width="44" height="165" fill="#eccb8b"/>
+    <g class="tapa"><rect x="14" y="78" width="272" height="52" rx="10" fill="#ffe6eb"/><rect x="128" y="78" width="44" height="52" fill="#f6dfae"/>
+    <path d="M150 78C120 10 40 0 46 44c4 32 66 36 104 34ZM150 78C180 10 260 0 254 44c-4 32-66 36-104 34Z" fill="#eccb8b"/><path d="M150 78C130 44 84 26 80 44c-2 16 36 30 70 34ZM150 78c20-34 66-52 70-34 2 16-36 30-70 34Z" fill="#c79f55"/><rect x="134" y="58" width="32" height="28" rx="9" fill="#f6dfae"/></g>
+  </svg><span>Abrir el último regalo</span></button></div>
+  <div id="premio" hidden tabindex="-1"><h2 style="font-size:clamp(36px,7.4vw,84px)">Nos vamos a <span style="white-space:nowrap">Amélie-les-Bains</span></h2><p>La primera vez fue sin querer, la segunda fue por recordar y ahora ya será casi una tradición.</p>
+    <div id="billete"><img src="fotos/amelie2.jpg" width="1125" height="1500" alt="Beso junto al río en Amélie-les-Bains">
+    <div><h3>Vale por un viaje</h3><dl><dt>Destino</dt><dd>Amélie-les-Bains, otra vez</dd><dt>Viajeros</dt><dd>Miriam y Oscar</dd><dt>Fecha</dt><dd>Del 4 al 6 de junio de 2027</dd><dt>Plan</dt><dd>Esta vez en verano, para disfrutar de las termas</dd><dt>Tienda de campaña</dt><dd>No incluida. Tranquila.</dd></dl></div></div>
+    <p id="fin"></p></div>
+</section>
+</main>
+<button id="son" hidden>Poner música</button>
+<div id="besos" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C3 15 1 10 3 6c2-3 7-3 9 1 2-4 7-4 9-1 2 4 0 9-9 15Z" fill="#c21f4b"/></svg><span id="nb"></span></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Fotos de los viajes: para cambiar un texto, edita estas líneas */
+const viaje=([f,t,p,w,h,b])=>`<figure><img src="fotos/${f}.jpg" ${b?'data-beso':''} loading="lazy" width="${w}" height="${h}" alt="${t}"><figcaption><h3>${t}</h3>${p.map(x=>`<p>${x}</p>`).join('')}</figcaption></figure>`;
+$('a1').innerHTML=[
+ ['amelie','Amélie-les-Bains',['Nuestro primer viaje juntos.','El primero de muchos.'],1125,1500,1],
+ ['andorra','Andorra',['Foto pa la mamma.','Mascarilla: presente. Bien puesta: ya tal.'],844,1500],
+ ['paisvasco','País Vasco',['Vinimos por el paisaje. Nos quedamos por los pintxos.'],1125,1500,1],
+ ['besalu','Besalú',['Intento de adoctrinamiento campista.','Él: «Verás qué bien se duerme en tienda».','Ella: «¿Y el hotel?».'],1472,828,1]].map(viaje).join('');
+$('a2').innerHTML=[
+ ['carcassonne','Carcassonne',['Ella, discreta con el anillo. Él, haciéndose el loco.'],1125,1500],
+ ['montpellier','Montpellier',['Luces de Navidad y un beso de los que pillan sonriendo.'],768,1024,1],
+ ['benidorm','Benidorm',['Como dos buenos guiris haciendo de guiris.'],1125,1500],
+ ['amelie2','Amélie-les-Bains, otra vez',['Volvimos. Mismo sitio, mismo beso, mejor luz.'],1125,1500,1]].map(viaje).join('');
+
+let mando,listo=false,quiere=false,suena=false;
+/* Música. canciones: [título, artista, enlace, por qué]. playlist: enlace de Spotify */
+const playlist='https://open.spotify.com/playlist/0xC0uPKE9H5MfUIQX6IxUe',enGit=location.hostname.endsWith('github.io'),canciones=[
+ ['El Manual','Anuel AA',playlist,''],
+ ['SORT DE TU','Oques Grasses',playlist,''],
+ ['Quién Diría','DePol',playlist,''],
+ ['La Gent Que Estimo','Oques Grasses, Rita Payés',playlist,''],
+ ['Els teus ulls','Alfred García',playlist,''],
+ ['La meva sort','Ginestà',playlist,''],
+ ['Algo Sencillito','Marta Santos',playlist,''],
+ ['Todo Contigo','Álvaro De Luna',playlist,'']];
+if(canciones.length||playlist){$('musica').hidden=false;
+ for(const[t,a,e,q]of canciones){if(enGit&&!q)continue;const l=document.createElement('li'),k=document.createElement('a'),b=document.createElement('b'),c=document.createElement('span');b.textContent=t;c.textContent=q?a+'. '+q:a;k.href=e;k.target='_blank';k.rel='noopener';k.append(b,c);l.append(k);$('temas').append(l)}
+ const id=(playlist.match(/playlist\/(\w+)/)||[])[1];
+ if(id){if(enGit){
+   /* Reproductor de Spotify. Arranca al abrir el regalo si el navegador lo permite */
+   const hueco=document.createElement('div');$('lista').append(hueco);
+   const simple=()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/playlist/'+id;f.height=460;f.allow='autoplay; encrypted-media';f.title='Nuestra playlist';hueco.replaceWith(f)};
+   window.onSpotifyIframeApiReady=api=>api.createController(hueco,{uri:'spotify:playlist:'+id,width:'100%',height:460},c=>{mando=c;
+     c.addListener('playback_update',e=>{suena=!e.data.isPaused;$('son').textContent=suena?'Parar música':'Poner música'});
+     c.addListener('ready',()=>{listo=true;if(quiere)c.play()})});
+   const g=document.createElement('script');g.src='https://open.spotify.com/embed/iframe-api/v1';g.async=true;g.onerror=simple;document.head.append(g);
+   $('son').onclick=()=>{if(mando)mando.togglePlay();const antes=suena;setTimeout(()=>{if(!antes&&!suena)$('musica').scrollIntoView({behavior:quieto?'auto':'smooth'})},2500)}}
+  else{const k=document.createElement('a');k.href=playlist;k.textContent='Escuchar en Spotify';k.className='oir';k.target='_blank';k.rel='noopener';$('lista').append(k)}}}
+
+/* Besos */
+const fotos=[...document.querySelectorAll('[data-beso]')],total=fotos.length;let n=0;
+const pinta=()=>{$('nb').textContent=n===1?'1 beso':n+' besos'};
+const ojo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ojo.unobserve(e.target);n++;pinta();$('besos').hidden=false;$('besos').classList.remove('pum');void $('besos').offsetWidth;$('besos').classList.add('pum')}),{threshold:.45});
+
+/* Regalo */
+$('abrir').onclick=()=>{if(enGit){quiere=true;$('son').hidden=false;if(listo)mando.play()}$('tapa').classList.add('abre');nevar();
+ setTimeout(()=>{$('tapa').classList.add('fuera');document.body.classList.remove('cerrado');$('todo').inert=false;scrollTo(0,0);fotos.forEach(f=>ojo.observe(f))},quieto?0:950);
+ setTimeout(()=>$('tapa').remove(),quieto?50:1800)};
+
+/* Nieve */
+function nevar(){if(quieto)return;const c=$('nieve'),x=c.getContext('2d');let W,H,on=true,viva=false;
+ const med=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};med();addEventListener('resize',med);
+ const cs=Array.from({length:90},()=>({x:Math.random(),y:-Math.random(),r:1.5+Math.random()*4,v:.0012+Math.random()*.002,f:Math.random()*6}));
+ const paso=()=>{if(!on){viva=false;return}x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const p of cs){p.y+=p.v;p.f+=.01;if(p.y>1.02){p.y=-.02;p.x=Math.random()}x.globalAlpha=.5+p.r/12;x.beginPath();x.arc(p.x*W+Math.sin(p.f)*18,p.y*H,p.r,0,7);x.fill()}requestAnimationFrame(paso)};
+ const ver=new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!viva){viva=true;paso()}});ver.observe(c)}
+
+/* Camping u hotel */
+const quejas=['Uy, se ha escapado.','Casi. Prueba otra vez.','El suelo está duro, ¿eh?','Hay bichos. Lo digo por ti.','Sabes que tú eres de hotel.'];let h=0,ult=0;
+const huir=e=>{e.preventDefault();const t=performance.now();if(t-ult<250)return;ult=t;const b=$('tienda'),p=$('pista'),W=p.clientWidth-b.offsetWidth,H=p.clientHeight-b.offsetHeight,x0=b.offsetLeft,y0=b.offsetTop,ho=$('hotel');let x,y,i=0;
+ do{x=Math.random()*W;y=Math.random()*H}while(i++<60&&(Math.hypot(x-x0,y-y0)<90||(Math.abs(x-ho.offsetLeft)<150&&Math.abs(y-ho.offsetTop)<62)));
+ b.style.left=x+'px';b.style.top=y+'px';$('fallo').textContent=quejas[Math.min(h++,quejas.length-1)]};
+for(const ev of['pointerenter','pointerdown','click'])$('tienda').addEventListener(ev,huir);
+$('hotel').onclick=()=>{$('tienda').hidden=true;$('fallo').textContent='Vale, tú ganas. Como siempre.'};
+
+/* Preguntas: [pregunta, opciones, índice correcto (-1 = todas), respuesta] */
+const Q=[
+ ['¿Qué día empezamos a salir?',['6 de agosto de 2020','6 de septiembre de 2020','10 de septiembre de 2020'],1,'El 6 de septiembre. El 10 es de Stewie, que quiere su propia fecha.'],
+ ['¿Cuál fue nuestro primer viaje?',['Andorra','Londres','Amélie-les-Bains'],2,'Amélie-les-Bains, a oscuras y con beso.'],
+ ['¿Quién iba peor aquel día en el coche?',['Oscar','Miriam'],-1,'Correcto. Los dos.'],
+ ['¿Qué ponemos cuando no hacemos nada?',['Sueños de libertad','Un documental de camping','El telediario'],0,'Sueños de libertad, y que nadie hable.'],
+ ['¿Quién manda en casa?',['Oscar','Miriam','Stewie'],2,'Stewie. Los demás solo pagamos.']];
+let q=0,ok=0;
+const pon=()=>{const[t,o]=Q[q];$('preg').textContent=t;$('resp').textContent='';$('sig').hidden=true;$('ops').innerHTML='';
+ o.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>resp(i);$('ops').append(b)})};
+const resp=i=>{const[,,c,r]=Q[q];const bien=c<0||i===c;ok+=bien;[...$('ops').children].forEach((b,k)=>{b.disabled=true;b.classList.add(k===c||c<0?'si':'no')});
+ $('resp').textContent=(bien?'':'Casi. ')+r;$('sig').textContent=q<Q.length-1?'Siguiente':'Ver resultado';$('sig').hidden=false};
+$('sig').onclick=()=>{if(++q<Q.length)return pon();if(q>Q.length){q=ok=0;return pon()}
+ $('ops').innerHTML='';$('preg').textContent=`${ok} de ${Q.length}`;$('resp').textContent=ok===Q.length?'Perfecto. Se nota que estabas allí.':'No pasa nada: el premio te lo llevas igual. Soy yo.';$('sig').textContent='Jugar otra vez'};
+pon();
+
+/* Voz de bebé */
+let v=0,ac;const frases=['Tímpano de Oscar: intacto.','Sube un poquito. Aún aguanta.','Los cristales empiezan a vibrar.','Stewie ha salido de la habitación.','Aviso a los vecinos.'];
+$('bebe').onclick=()=>{if(v>=100){v=0;$('nivel').style.width=0;$('voz').textContent=frases[0];$('bebe').textContent='Poner voz de bebé';return}
+ v=Math.min(100,v+10);$('nivel').style.width=v+'%';$('voz').textContent=frases[Math.min(4,Math.floor(v/20))];
+ try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(350+v*7,t);o.frequency.exponentialRampToValueAtTime(520+v*11,t+.18);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.28);o.connect(g).connect(ac.destination);o.start();o.stop(t+.3)}catch(e){}
+ if(v>=100){$('voz').textContent='Tímpano reventado. Ha merecido la pena.';$('bebe').textContent='Curar el tímpano';const s=$('gorditos');s.classList.remove('boom');void s.offsetWidth;s.classList.add('boom')}};
+
+/* Contadores */
+const dif=a=>{const b=new Date();let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();const mas=k=>new Date(a.getFullYear(),a.getMonth()+k,a.getDate());if(mas(m)>b)m--;
+ const base=mas(m),hoy=new Date(b.getFullYear(),b.getMonth(),b.getDate());return[Math.floor(m/12),m%12,Math.round((hoy-base)/864e5),b.getHours(),b.getMinutes(),b.getSeconds()]};
+const U=[['año','años'],['mes','meses'],['día','días'],['hora','horas'],['minuto','minutos'],['segundo','segundos']],u=(k,i)=>U[i][k===1?0:1];
+$('cuenta').innerHTML=U.map(()=>'<div><b></b><span></span></div>').join('');
+const tic=()=>{dif(new Date(2020,8,6)).forEach((k,i)=>{const d=$('cuenta').children[i];d.children[0].textContent=k;d.children[1].textContent=u(k,i)});
+ const s=dif(new Date(2021,8,10));$('stewie').textContent=`${s[0]} ${u(s[0],0)}, ${s[1]} ${u(s[1],1)} y ${s[2]} ${u(s[2],2)}`};
+tic();setInterval(tic,1000);
+
+/* Carta */
+$('sobre').onclick=()=>{$('sobre').hidden=true;$('sobre').style.display='none';$('hoja').hidden=false;$('hoja').focus({preventScroll:true});$('sorpresa').hidden=false;$('fin').textContent=`${total} besos en esta web. Faltan todos los que quedan.`};
+
+/* Último regalo */
+$('regalito').onclick=()=>{$('regalito').classList.add('ya');setTimeout(()=>{$('antes').hidden=true;$('premio').hidden=false;$('besos').style.display='none';$('premio').focus({preventScroll:true});$('sorpresa').scrollIntoView({behavior:quieto?'auto':'smooth'})},quieto?0:900)};
+}
+</script>
+</body></html>
