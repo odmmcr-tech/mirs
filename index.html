@@ -304,9 +304,13 @@ if(canciones.length||playlist){$('musica').hidden=false;
  const id=(playlist.match(/playlist\/(\w+)/)||[])[1];
  if(id){if(enGit){
    /* Reproductor de Spotify. Arranca al abrir el regalo si el navegador lo permite */
-   const hueco=document.createElement('div');$('lista').append(hueco);
-   const simple=()=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/playlist/'+id;f.height=460;f.allow='autoplay; encrypted-media';f.title='Nuestra playlist';hueco.replaceWith(f)};
-   window.onSpotifyIframeApiReady=api=>api.createController(hueco,{uri:'spotify:playlist:'+id,width:'100%',height:460},c=>{mando=c;
+   const inicio='7KhWQDShPj2MTLY6zTELKY'; /* SORT DE TU: la canción que suena al abrir */
+   const hueco=document.createElement('div'),marco=(u,h,t)=>{const f=document.createElement('iframe');f.src='https://open.spotify.com/embed/'+u;f.height=h;f.allow='autoplay; encrypted-media';f.title=t;return f};
+   const lista=marco('playlist/'+id,460,'Nuestra playlist');lista.style.marginTop='16px';$('lista').append(hueco,lista);
+   /* Si toca la playlist, se para la canción para que no suenen las dos */
+   addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===lista&&mando&&suena)mando.pause()}));
+   const simple=()=>hueco.replaceWith(marco('track/'+inicio,152,'SORT DE TU'));
+   window.onSpotifyIframeApiReady=api=>api.createController(hueco,{uri:'spotify:track:'+inicio,width:'100%',height:152},c=>{mando=c;
      c.addListener('playback_update',e=>{suena=!e.data.isPaused;$('son').textContent=suena?'Parar música':'Poner música'});
      c.addListener('ready',()=>{listo=true;if(quiere)c.play()})});
    const g=document.createElement('script');g.src='https://open.spotify.com/embed/iframe-api/v1';g.async=true;g.onerror=simple;document.head.append(g);
